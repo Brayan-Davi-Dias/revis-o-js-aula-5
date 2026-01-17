@@ -1,0 +1,97 @@
+let listaTarefas = [];
+
+function exibirMenu() {
+    return prompt(
+        "Lista de Tarefas:\n" +
+        "1 - Adicionar tarefa\n" +
+        "2 - Listar tarefas\n" +
+        "3 - Remover tarefa\n" +
+        "4 - Concluir tarefa\n" +
+        "5 - Sair\n" +
+        "Escolha uma opção:"
+    );
+}
+
+function adicionarTarefa() {
+    const tarefa = prompt("Digite o nome da tarefa:");
+    if (tarefa) {
+        listaTarefas.push(tarefa);
+        alert(`"${tarefa}" foi adicionada à lista.`);
+    }
+}
+
+function listarTarefas() {
+    if (listaTarefas.length === 0) {
+        alert("Nenhuma tarefa na lista!");
+        return;
+    }
+    let mensagem = "Lista de Tarefas:\n";
+    for (const [index, tarefa] of listaTarefas.entries()) {
+        mensagem += `${index} - ${tarefa}\n`;
+    }
+    alert(mensagem);
+}
+
+function removerTarefa() {
+    if (listaTarefas.length === 0) {
+        alert("Nenhuma tarefa para remover!");
+        return;
+    }
+    let mensagem = "Escolha o índice da tarefa que deseja remover:\n";
+    listaTarefas.forEach((tarefa, index) => {
+        mensagem += `${index} - ${tarefa}\n`;
+    });
+    const indice = parseInt(prompt(mensagem));
+    if (!isNaN(indice) && indice >= 0 && indice < listaTarefas.length) {
+        const removida = listaTarefas.splice(indice, 1);
+        alert(`"${removida}" foi removida da lista.`);
+    } else {
+        alert("Índice inválido!");
+    }
+}
+
+function concluirTarefa() {
+    if (listaTarefas.length === 0) {
+        alert("Nenhuma tarefa para concluir!");
+        return;
+    }
+    let mensagem = "Escolha o índice da tarefa que deseja concluir:\n";
+    listaTarefas.forEach((tarefa, index) => {
+        mensagem += `${index} - ${tarefa}\n`;
+    });
+    const indice = parseInt(prompt(mensagem));
+    if (!isNaN(indice) && indice >= 0 && indice < listaTarefas.length) {
+        if (!listaTarefas[indice].startsWith("✅ ")) {
+            listaTarefas[indice] = "✅ " + listaTarefas[indice];
+            alert(`Tarefa concluída: "${listaTarefas[indice]}"`);
+        } else {
+            alert("Essa tarefa já está concluída!");
+        }
+    } else {
+        alert("Índice inválido!");
+    }
+}
+
+let opcao;
+do {
+    opcao = exibirMenu();
+    switch (opcao) {
+        case "1":
+            adicionarTarefa();
+            break;
+        case "2":
+            listarTarefas();
+            break;
+        case "3":
+            removerTarefa();
+            break;
+        case "4":
+            concluirTarefa();
+            break;
+        case "5":
+            alert("Saindo do programa...");
+            break;
+        default:
+            alert("Opção inválida!");
+    }
+} while (opcao !== "5");
